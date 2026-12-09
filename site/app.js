@@ -15,7 +15,9 @@
     ["supermarket", "#d9730d", true, 5],
     ["service", "#475569", true, 6],
     ["convenience", "#8a94a6", false, 4],
+    ["medical", "#b4235a", true, 6],
     ["clinic", "#d6336c", false, 4],
+    ["shop", "#7c5cc4", false, 5],
     ["daily", "#6b7280", false, 4],
     ["park", "#5f9e1a", false, 5],
   ];
@@ -65,7 +67,8 @@
       get("data/anchors.json", []), get("data/zones.geojson", { features: [] }), get("data/pois.json", []),
       get("data/listings.json", []), get("data/areas.json", []), get("data/meta.json", {}),
     ]);
-    D = { anchors, zones, pois, listings, areas, meta, anchorById: Object.fromEntries(anchors.map((a) => [a.id, a])) };
+    const moving = await get("data/moving.json", null);
+    D = { anchors, zones, pois, listings, areas, meta, moving, anchorById: Object.fromEntries(anchors.map((a) => [a.id, a])) };
   }
 
   /* ---------- map ---------- */
@@ -130,7 +133,9 @@
     const ja = p.name_ja && p.name_ja !== p.name ? `<div class="ja">${esc(p.name_ja)}</div>` : "";
     const hours = p.hours ? `<p>${t("hours")}: ${esc(p.hours)}</p>` : "";
     const link = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src || t("open"))} ↗</a> · ` : "";
-    return `<h4>${esc(p.name || t("c_" + p.cat))}</h4>${ja}<div class="ja">${t("c_" + p.cat)}</div>${note ? `<p>${esc(note)}</p>` : ""}${hours}${link}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.name_ja || p.name) + " ")}${p.lat},${p.lng}" target="_blank" rel="noopener">${t("gmaps")} ↗</a>`;
+    let kindLabel = I18N.en["k_" + p.kind] ? t("k_" + p.kind) : t("c_" + p.cat);
+    if (p.cat === "medical") kindLabel = `${t("c_medical")} · ${kindLabel}`;
+    return `<h4>${esc(p.name || kindLabel)}</h4>${ja}<div class="ja">${kindLabel}</div>${note ? `<p>${esc(note)}</p>` : ""}${hours}${link}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.name_ja || p.name) + " ")}${p.lat},${p.lng}" target="_blank" rel="noopener">${t("gmaps")} ↗</a>`;
   }
 
   function pinIcon(x, active) {
@@ -374,11 +379,99 @@
     });
   }
 
+  /* ---------- moving guide ---------- */
+  // Content is English-only for now; it comes from data/moving.json (built by scripts/build_moving.py).
+  const BASIS = { published: "listed price", quote_site_range: "comparison-site range", estimate: "estimate", unknown: "price unknown" };
+  const EN_SUPPORT = { yes: "English OK", partial: "Some English", no: "Japanese only" };
+  // Research price units can be long ("per move (average; low = normal months…)"): the short head goes
+  // next to the number, the rest becomes a muted note.
+  function splitUnit(u) {
+    u = String(u || "").trim();
+    if (/^\d/.test(u)) return ["", u];
+    const m = u.match(/^(.{1,40}?)\s*(\(|; )(.*)$/);
+    if (!m) return u.length <= 40 ? [u, ""] : ["", u];
+    let rest = m[3].trim();
+    if (m[2] === "(") rest = rest.replace(/\)/, "");
+    return [m[1].trim(), rest];
+  }
+  function priceText(r, short) {
+    if (r.price_min == null && r.price_max == null) return "";
+    const lo = r.price_min ?? r.price_max, hi = r.price_max ?? r.price_min;
+    const v = lo === hi ? yen(lo) : `${yen(lo)}–${yen(hi)}`;
+    if (short) return v;
+    const [head] = splitUnit(r.price_unit);
+    return `${v}${head ? " " + esc(head) : ""}`;
+  }
+  function movingRow(r) {
+    const price = priceText(r);
+    const badges = [
+      price ? `<span class="mv-price">${price}</span><span class="mv-basis">${esc(BASIS[r.price_basis] || r.price_basis || "")}</span>` : "",
+      price && splitUnit(r.price_unit)[1] ? `<span class="mv-unit">${esc(splitUnit(r.price_unit)[1])}</span>` : "",
+      EN_SUPPORT[r.english] ? `<span class="mv-en mv-en-${esc(r.english)}">${EN_SUPPORT[r.english]}</span>` : "",
+    ].join("");
+    const ja = r.name_ja && r.name_ja !== r.name ? ` <span class="ja">${esc(r.name_ja)}</span>` : "";
+    const facts = [
+      r.lead_time ? `<div><dt>Lead time</dt><dd>${esc(r.lead_time)}</dd></div>` : "",
+      r.how ? `<div><dt>How</dt><dd>${esc(r.how)}</dd></div>` : "",
+      r.contract ? `<div><dt>Contract</dt><dd>${esc(r.contract)}</dd></div>` : "",
+      r.notes ? `<div><dt>Note</dt><dd>${esc(r.notes)}</dd></div>` : "",
+    ].join("");
+    const link = r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Website ↗</a>` : "";
+    const src = r.source_url && r.source_url !== r.url ? `<a class="mv-src" href="${esc(r.source_url)}" target="_blank" rel="noopener">Source${r.fetched_at ? ", " + esc(r.fetched_at) : ""} ↗</a>` : (r.fetched_at ? `<span class="mv-src">Checked ${esc(r.fetched_at)}</span>` : "");
+    return `<li class="mv-row"><div class="mv-head"><b>${esc(r.name)}</b>${ja}</div>
+      ${r.what ? `<p>${esc(r.what)}</p>` : ""}
+      ${badges ? `<div class="mv-badges">${badges}</div>` : ""}
+      ${facts ? `<details class="mv-more"><summary>Details</summary><dl>${facts}</dl></details>` : ""}
+      <div class="mv-links">${link}${src}</div></li>`;
+  }
+  const PRIORITY = { day1: "Day 1", week1: "Week 1", nice: "Later" };
+  function movingTable(rows) {
+    return `<table class="mv-check"><colgroup><col><col class="w-when"><col class="w-price"></colgroup><thead><tr><th>Item</th><th>When</th><th class="num">Typical price</th></tr></thead><tbody>${rows.map((r) =>
+      `<tr><td><b>${esc(r.item || r.name)}</b>${r.what ? `<details class="mv-more"><summary>Why</summary><p>${esc(r.what)}</p></details>` : ""}</td><td>${esc(PRIORITY[r.priority] || "")}</td><td class="num">${priceText(r, true) || "—"}</td></tr>`).join("")}</tbody></table>`;
+  }
+  function renderMoving() {
+    const pane = $("#pane-moving"), M = D.moving;
+    if (!M) { pane.innerHTML = `<p class="mv-empty">The moving guide hasn't loaded.</p>`; return; }
+    const done = store.get("todo", {});
+    const total = M.timeline.reduce((n, p) => n + p.items.length, 0);
+    const nDone = M.timeline.reduce((n, p) => n + p.items.filter((i) => done[i.id]).length, 0);
+    const timeline = M.timeline.map((p) => `<section class="mv-phase"><h4>${esc(p.phase)}${p.when ? ` <span>${esc(p.when)}</span>` : ""}</h4><ul class="todo">${
+      p.items.map((i) => `<li><label><input type="checkbox" data-todo="${esc(i.id)}" ${done[i.id] ? "checked" : ""}><span>${i.html}</span></label></li>`).join("")}</ul></section>`).join("");
+    const sections = M.sections.map((s) => `<details class="mv-sec" id="mv-${esc(s.id)}"><summary><h3>${esc(s.title)}</h3><span class="n">${s.groups.reduce((n, g) => n + g.rows.length, 0) || ""}</span></summary>
+      <div class="mv-body">${s.intro_html || ""}${s.groups.map((g) => `${g.title ? `<h4>${esc(g.title)}</h4>` : ""}${g.intro_html || ""}${g.style === "table" ? movingTable(g.rows) : `<ul class="mv-rows">${g.rows.map(movingRow).join("")}</ul>`}`).join("")}${s.outro_html || ""}</div></details>`).join("");
+    pane.innerHTML = `<div class="prose mv">
+      ${lang === "id" ? `<p class="mv-note">Panduan pindahan ini baru tersedia dalam bahasa Inggris.</p>` : ""}
+      ${M.intro_html || ""}
+      <h3>Checklist <span class="mv-count" id="mv-count">${nDone} / ${total}</span></h3>
+      <p class="mv-hint">Ticks are saved in this browser only.</p>
+      ${timeline}
+      ${sections}
+      <p class="mv-foot">Researched ${esc(fmtDate(M.updated))}. Prices change, especially campaign prices, so check each link before you book.</p></div>`;
+  }
+  function bindMoving() {
+    $("#pane-moving").addEventListener("change", (e) => {
+      const i = e.target.closest("[data-todo]");
+      if (!i) return;
+      const done = store.get("todo", {});
+      if (i.checked) done[i.dataset.todo] = true; else delete done[i.dataset.todo];
+      store.set("todo", done);
+      const all = $("#pane-moving").querySelectorAll("[data-todo]");
+      $("#mv-count").textContent = `${[...all].filter((x) => x.checked).length} / ${all.length}`;
+    });
+    $("#pane-moving").addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#mv-"]');
+      if (!a) return;
+      e.preventDefault();
+      const d = $(a.getAttribute("href"));
+      if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  }
+
   /* ---------- tabs, views, language ---------- */
   function setTab(tab) {
     state.tab = tab;
     document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
-    for (const p of ["list", "areas", "guide"]) $("#pane-" + p).hidden = p !== tab;
+    for (const p of ["list", "areas", "moving", "guide"]) $("#pane-" + p).hidden = p !== tab;
   }
   const isPhone = () => matchMedia("(max-width: 820px)").matches;
   function setView(v) {
@@ -398,6 +491,7 @@
     const snap = D.meta.snapshot_date ? fmtDate(D.meta.snapshot_date) : "";
     $("#snapshot").textContent = t("snapshot", { date: snap });
     $("#pane-guide").innerHTML = t("guide_html");
+    renderMoving();
     buildFilterUI();
     buildLayersUI();
     renderAreas();
@@ -410,6 +504,7 @@
     bindFilters();
     bindLayers();
     bindAreas();
+    bindMoving();
     document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
     $("#vs-list").addEventListener("click", () => setView("list"));
     $("#vs-map").addEventListener("click", () => setView("map"));

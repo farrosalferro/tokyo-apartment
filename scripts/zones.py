@@ -11,7 +11,12 @@ import requests
 
 import geo
 
-OVERPASS = "https://overpass-api.de/api/interpreter"
+# Main public instance first, then mirrors (the main one often returns 502/504 when busy).
+OVERPASS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+]
 UA = {"User-Agent": "tokyo-apartment-research/0.1 (personal, low volume)"}
 
 
@@ -19,13 +24,20 @@ def overpass(query, cache_name):
     cache = geo.DATA / "cache" / cache_name
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
-    for attempt in range(3):
-        r = requests.post(OVERPASS, data={"data": query}, headers=UA, timeout=180)
-        if r.ok:
-            cache.write_text(r.text, encoding="utf-8")
-            return r.json()
+    last = None
+    for attempt in range(2):
+        for url in OVERPASS:
+            try:
+                r = requests.post(url, data={"data": query}, headers=UA, timeout=180)
+            except requests.RequestException as e:
+                last = e
+                continue
+            if r.ok:
+                cache.write_text(r.text, encoding="utf-8")
+                return r.json()
+            last = requests.HTTPError(f"{r.status_code} from {url}")
         time.sleep(10 * (attempt + 1))
-    r.raise_for_status()
+    raise last
 
 
 def main():

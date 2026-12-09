@@ -1,0 +1,414 @@
+{
+  "updated": "2026-12-10",
+  "intro_html": "<p>A plan for moving from <b>Sendai</b> into a room in this area for an <b>April 2027</b> start. It covers what to do when, who to book, and what it costs. Late March to early April is Japan's busiest moving season, so movers, gas appointments and furniture deliveries all fill up early.</p><p>The sections below the checklist have the research: <a href='#mv-movers'>movers &amp; leaving Sendai</a>, <a href='#mv-furniture'>furniture &amp; appliances</a>, <a href='#mv-utilities'>electricity, gas &amp; water</a>, <a href='#mv-internet'>internet</a>, <a href='#mv-medical'>doctors &amp; emergencies</a> and a <a href='#mv-budget'>budget</a>. English-speaking clinics, dentists and hospitals, and furniture, appliance, 100-yen and second-hand shops are on the map (see <i>Map layers</i>).</p>",
+  "timeline": [
+    {
+      "phase": "Now",
+      "when": "December – January",
+      "items": [
+        {
+          "id": "quotes",
+          "html": "Ask 3–4 movers for a quote for a late-March Sendai → Tokyo move, giving each the same list of items. <a href='#mv-movers'>Movers</a>"
+        },
+        {
+          "id": "invoice",
+          "html": "If an employer pays for the move, ask each mover <b>in writing</b> for a 見積書 (written quote), an invoice split into the company-paid and self-paid parts, and a receipt addressed to the company. No mover says publicly that it does this for someone who pays first and claims it back."
+        },
+        {
+          "id": "fridge-decide",
+          "html": "Decide whether to bring the fridge and washing machine or replace them. If the move is covered up to a truck, bringing them is usually cheaper than disposing of them and buying again. <a href='#mv-movers'>Bring or replace</a>"
+        },
+        {
+          "id": "appliance-info",
+          "html": "Write down the maker, size (litres / kg) and year of the fridge and washer. You need these for the recycling fee or to sell them."
+        },
+        {
+          "id": "date",
+          "html": "Fix the moving date early. Pickups or deliveries from about 20 March to 5 April cost more (peak surcharge)."
+        }
+      ]
+    },
+    {
+      "phase": "Choosing the room",
+      "when": "February – early March",
+      "items": [
+        {
+          "id": "viewing-checks",
+          "html": "When you view or apply for a room, check: free internet or a fibre socket (光コンセント), city gas or propane, the washing-machine tray size, the fridge space, ceiling light fittings, window sizes for curtains, and whether there's a stove. <a href='#mv-furniture'>Fit checks</a>"
+        },
+        {
+          "id": "insurance",
+          "html": "Tenant fire insurance is usually required; the agent arranges it when you sign."
+        }
+      ]
+    },
+    {
+      "phase": "Once the lease is signed",
+      "when": "about 4–6 weeks before",
+      "items": [
+        {
+          "id": "fibre",
+          "html": "Apply for fibre internet the same day you have the address. Installation often takes 2 weeks to 2 months in March. <a href='#mv-internet'>Internet</a>"
+        },
+        {
+          "id": "bridge",
+          "html": "Order a bridge (home 5G router or pocket Wi-Fi) to arrive by move-in day, so you have internet until the fibre works."
+        },
+        {
+          "id": "gas",
+          "html": "Book the Tokyo Gas opening visit (開栓) for move-in day. You must be home for it. Online booking opens 2 months ahead and slots in late March go fast. <a href='#mv-utilities'>Gas</a>"
+        },
+        {
+          "id": "electricity",
+          "html": "Apply for electricity 1–2 weeks ahead (TEPCO or another provider)."
+        },
+        {
+          "id": "water",
+          "html": "Apply for water with Tokyo Waterworks' English online form, at least a few days ahead."
+        },
+        {
+          "id": "furniture-order",
+          "html": "Order furniture and appliances for delivery on or after move-in day. Delivery slots also fill in late March. <a href='#mv-furniture'>Furniture</a>"
+        }
+      ]
+    },
+    {
+      "phase": "Leaving Sendai",
+      "when": "2–4 weeks before",
+      "items": [
+        {
+          "id": "notice",
+          "html": "Give notice to your current landlord. Check your contract; it's often one month."
+        },
+        {
+          "id": "sodaigomi",
+          "html": "Book Sendai bulky-waste (粗大ごみ) collection and buy the stickers. Fridges, washers, TVs and air conditioners need appliance recycling instead. <a href='#mv-movers'>Disposal</a>"
+        },
+        {
+          "id": "sell",
+          "html": "Sell or give away what you won't bring (Jimoty, Mercari, recycle-shop buyback)."
+        },
+        {
+          "id": "tenshutsu",
+          "html": "Moving-out notice (転出届) at your Sendai ward office, or online with a My Number card."
+        },
+        {
+          "id": "mail",
+          "html": "Set up mail forwarding with Japan Post (e-転居)."
+        }
+      ]
+    },
+    {
+      "phase": "Last week in Sendai",
+      "when": "5–10 days before",
+      "items": [
+        {
+          "id": "stop-utilities",
+          "html": "Stop Sendai electricity (Tohoku Electric), gas (Sendai City Gas) and water. Apply online by about 5 days before. <a href='#mv-utilities'>Stopping Sendai</a>"
+        },
+        {
+          "id": "keep-internet",
+          "html": "Keep your Sendai internet running until the Tokyo connection works, then cancel it."
+        },
+        {
+          "id": "pack",
+          "html": "Pack small items and dishes yourself; movers usually charge extra for this."
+        }
+      ]
+    },
+    {
+      "phase": "Moving day",
+      "when": "",
+      "items": [
+        {
+          "id": "photos",
+          "html": "Before unloading, photograph any existing damage in the new room. This protects your deposit."
+        },
+        {
+          "id": "gas-visit",
+          "html": "Be home for the gas opening visit. Switch on the breaker and check the water."
+        },
+        {
+          "id": "receipts",
+          "html": "Keep every receipt and quote (mover, disposal, deliveries) for any relocation claim."
+        }
+      ]
+    },
+    {
+      "phase": "First two weeks in Tokyo",
+      "when": "",
+      "items": [
+        {
+          "id": "tennyu",
+          "html": "Moving-in notice (転入届) at the Meguro or Shinagawa ward office within 14 days. Update the address on your residence card and My Number card at the same time."
+        },
+        {
+          "id": "address",
+          "html": "Update your address with the bank, credit cards, phone company and insurance."
+        },
+        {
+          "id": "bike",
+          "html": "If you buy a bicycle: register it (防犯登録, done at the shop) and get bicycle insurance, which Tokyo requires."
+        },
+        {
+          "id": "garbage",
+          "html": "Get your ward's garbage-sorting calendar."
+        },
+        {
+          "id": "doctor",
+          "html": "Find your nearest English-speaking clinic and dentist (turn on <i>English-speaking medical care</i> in Map layers). <a href='#mv-medical'>Doctors</a>"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "movers",
+      "title": "Movers & leaving Sendai",
+      "intro_html": "<p>No mover publishes a Sendai → Tokyo price, so ask for quotes. Comparison sites report an <b>average of about ¥92,000 (small load) to ¥121,000 (larger load)</b> for a single person in March–April, and ¥62,000–78,000 in other months. Sakai advises asking about <b>3 months ahead</b> for March moves.</p>",
+      "groups": [
+        {
+          "title": "Moving companies",
+          "file": "movers_disposal",
+          "sections": [
+            "mover"
+          ],
+          "exclude_prefix": [
+            "market-"
+          ]
+        },
+        {
+          "title": "Market prices (comparison sites)",
+          "file": "movers_disposal",
+          "sections": [
+            "mover"
+          ],
+          "include_prefix": [
+            "market-"
+          ]
+        },
+        {
+          "title": "Bring or replace the fridge and washer?",
+          "intro_html": "<p>Recycling fees + collection in Sendai and buying again in Tokyo cost roughly <b>¥46,000–77,000</b> all in. If the move is paid for up to a truck, bringing both costs you about nothing extra. The exception is a washer that won't fit the new tray.</p>",
+          "file": "movers_disposal",
+          "sections": [
+            "compare"
+          ]
+        },
+        {
+          "title": "Getting rid of things in Sendai",
+          "file": "movers_disposal",
+          "sections": [
+            "disposal"
+          ]
+        },
+        {
+          "title": "Selling or giving away",
+          "file": "movers_disposal",
+          "sections": [
+            "sell"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "furniture",
+      "title": "Furniture & appliances",
+      "intro_html": "<p>For a stay of about two years, rough totals for the core set (fridge, washer, microwave, futon, ceiling light, curtains) are: <b>used</b> about ¥51,000–60,000 (a refurbished 3-piece set delivered), <b>new</b> about ¥89,000–110,000 (Nitori, with delivery), and <b>rental</b> about ¥103,000 (CLAS) to ¥164,000 over 24 months. Renting only pays off for stays under about a year. A good mix: a used appliance set if its delivery can be fixed for move-in day, and the light, curtains and bedding new. If you bring your fridge and washer from Sendai, take about ¥35,000–63,000 off.</p><p>Prices are December 2026, several are sale prices, and none of the shops published late-March delivery lead times. Nitori lets you book delivery up to 40 days ahead, so book as soon as the move-in date is fixed. These shops are also on the map.</p>",
+      "groups": [
+        {
+          "title": "What an unfurnished room needs",
+          "file": "furniture",
+          "sections": [
+            "checklist"
+          ],
+          "style": "table"
+        },
+        {
+          "title": "New-resident bundles",
+          "file": "furniture",
+          "sections": [
+            "bundle"
+          ]
+        },
+        {
+          "title": "Buying new",
+          "file": "furniture",
+          "sections": [
+            "new"
+          ]
+        },
+        {
+          "title": "Buying second-hand",
+          "file": "furniture",
+          "sections": [
+            "used"
+          ]
+        },
+        {
+          "title": "Renting / subscription",
+          "file": "furniture",
+          "sections": [
+            "rental"
+          ]
+        },
+        {
+          "title": "Delivery in peak season",
+          "file": "furniture",
+          "sections": [
+            "delivery"
+          ]
+        },
+        {
+          "title": "Check before you buy",
+          "file": "furniture",
+          "sections": [
+            "fit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "title": "Electricity, gas & water",
+      "intro_html": "<p>Electricity and water can be started online. <b>Gas needs a visit with you at home</b>, so book it first. Check with the agent that the building has city gas (都市ガス); propane (プロパン) is supplied by a separate company and usually costs more.</p>",
+      "groups": [
+        {
+          "title": "Electricity",
+          "file": "utilities_internet",
+          "sections": [
+            "electricity"
+          ]
+        },
+        {
+          "title": "Gas",
+          "file": "utilities_internet",
+          "sections": [
+            "gas"
+          ]
+        },
+        {
+          "title": "Water",
+          "file": "utilities_internet",
+          "sections": [
+            "water"
+          ]
+        },
+        {
+          "title": "Stopping Sendai utilities",
+          "file": "utilities_internet",
+          "sections": [
+            "sendai_stop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "internet",
+      "title": "Internet",
+      "intro_html": "<p>Fibre rarely works on move-in day in March. Internet from day one is realistic only if the building already includes it, or if you order a <b>bridge device</b> to arrive by move-in day. Check the building first, apply for fibre as soon as the address is fixed, and watch for contracts with a device balance or cancellation fee.</p>",
+      "groups": [
+        {
+          "title": "Check the building first",
+          "file": "utilities_internet",
+          "sections": [
+            "building_check"
+          ]
+        },
+        {
+          "title": "Fibre",
+          "file": "utilities_internet",
+          "sections": [
+            "fiber"
+          ]
+        },
+        {
+          "title": "Until the fibre works",
+          "file": "utilities_internet",
+          "sections": [
+            "bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Doctors & emergencies",
+      "intro_html": "<p>Ambulance or fire: <b>119</b> (interpreters available). Not sure if it's an emergency: <b>#7119</b>. For everyday care, go to a clinic (クリニック / 医院) first; big hospitals charge an extra fee of ¥7,000 or more without a referral letter. Bring your health insurance card (or My Number card). English-speaking clinics, dentists and hospitals near the area are a map layer: <i>English-speaking medical care</i>. Their English is self-reported to official registries, so call first.</p>",
+      "groups": [
+        {
+          "title": "Phone lines",
+          "file": "medical",
+          "sections": [
+            "hotline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Budget",
+      "groups": []
+    }
+  ],
+  "budget": {
+    "intro_html": "<p>One-time costs to expect, as low–high ranges. The room's move-in cost uses the middle half of the rooms on this map (1R–1DK). Monthly costs aren't included.</p>",
+    "lines": [
+      {
+        "label": "Room move-in cost",
+        "note": "deposit, key money, agent fee, first rent, guarantor, insurance",
+        "unfurnished": "listings",
+        "furnished": "listings"
+      },
+      {
+        "label": "Movers, Sendai → Tokyo (March)",
+        "note": "comparison-site averages; often reimbursed if an employer pays for the move, but you pay first",
+        "unfurnished": [
+          92250,
+          121154
+        ],
+        "furnished": [
+          92250,
+          121154
+        ]
+      },
+      {
+        "label": "Disposal in Sendai",
+        "note": "bulky-waste stickers; plus fridge + washer recycling (¥6,270–13,970) if you don't bring them",
+        "unfurnished": [
+          2000,
+          18000
+        ],
+        "furnished": [
+          2000,
+          18000
+        ]
+      },
+      {
+        "label": "Furniture & appliances",
+        "note": "unfurnished: a used set (≈¥51k) up to everything new (≈¥110k); furnished: bedding, kitchen things, small items (estimate)",
+        "unfurnished": [
+          51000,
+          110000
+        ],
+        "furnished": [
+          10000,
+          30000
+        ]
+      },
+      {
+        "label": "Internet & utilities setup",
+        "note": "bridge router / first months, fibre install fee (often offset by campaigns); gas opening is free",
+        "unfurnished": [
+          5000,
+          30000
+        ],
+        "furnished": [
+          5000,
+          30000
+        ]
+      }
+    ],
+    "outro_html": "<p>Monthly running costs for one person, as estimates: electricity about ¥5,700–9,400 (TEPCO, 150–250 kWh), fibre ¥4,200–7,700 or a home 5G router about ¥4,700–5,500, plus gas and water.</p>"
+  }
+}
