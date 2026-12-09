@@ -35,7 +35,7 @@ Tokyo rentals are listed 1–2 months before move-in, so collect fresh rooms in 
    ```sh
    cd scripts
    python3 merge_raw.py        # raw/*.csv -> data/listings.csv
-   python3 build_listings.py   # geocode + commute + costs -> site/data/listings.json
+   python3 build_listings.py   # geocode + commute + costs + cross-site de-dup -> site/data/listings.json
    python3 validate.py         # must print 0 errors
    ```
 4. Commit and push. The GitHub Action republishes the site.

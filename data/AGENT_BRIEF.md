@@ -1,6 +1,6 @@
 # Listing-collection brief (shared by all collector agents)
 
-Goal: snapshot of CURRENT rental listings (as of 2026-10-19) for one person moving to Tokyo
+Goal: snapshot of CURRENT rental listings (as of 2026-12-09; previous snapshot 2026-10-19) for one person moving to Tokyo
 in April 2027. Market research only: listings will expire, so breadth and accurate fields
 matter more than "best" picks.
 
@@ -34,13 +34,14 @@ Field rules (leave blank = unknown; NEVER guess a value):
 - source: exact name from data/sources.csv (e.g. "SUUMO", "GaijinPot Housing").
 - source_url: the listing's own page URL (not the search page). Required.
 - agency: managing/brokering real-estate company if shown.
-- fetched_at: 2026-10-19
+- fetched_at: 2026-12-09
 - type_group: standard | foreigner | furnished | serviced (given in your task).
 - name: building name as shown (Japanese OK).
 - address_text: romanized address if available; address_ja: Japanese address, at least
   区 + 町 + 丁目 (e.g. 東京都目黒区下目黒2丁目). Include 番地 if shown.
-- lat,lng: only if the source page provides map coordinates; else blank (we geocode).
-- approx_location: yes if address only to 丁目 level, no if 番地 given.
+- lat,lng: only if the source page/map/API provides coordinates for this building; else blank (we geocode).
+- approx_location: no if 番地 is given OR lat/lng are the source's own building pin (5+ decimals,
+  e.g. Oakhouse map API); yes if only 丁目-level and no building pin.
 - layout: 1R | 1K | 1DK | 1LDK
 - size_m2: number. rent, mgmt_fee: integers in JPY per month (管理費/共益費 → mgmt_fee).
 - deposit_months / key_money_months: number of months (敷金/礼金) if given in months;
@@ -49,8 +50,13 @@ Field rules (leave blank = unknown; NEVER guess a value):
 - agency_fee_months: number if stated (仲介手数料), 0 if "no agency fee".
 - built_year: 4-digit year (築年月). floor / floors_total: integers.
 - bath_toilet_separate: yes | no (バス・トイレ別 = yes; ユニットバス/3点ユニット = no).
-- auto_lock: yes | no. foreigner_ok: yes (外国人可/外国籍可/"foreigners welcome") | no | blank.
-- furnished: yes | no.
+- auto_lock: yes | no.
+- foreigner_ok: yes if the page says 外国人可/外国籍可/外国人入居相談/"foreigners welcome", OR the row came
+  from the portal's own foreigner-OK filtered search (find that filter on the live site's search form;
+  don't guess URL parameters). no only if the page says 外国人不可. A missing tag is NOT "no": leave blank.
+  Collect from the foreigner-OK filtered results FIRST, then top up with unfiltered results.
+- furnished: yes if 家具付/家電付/家具家電付き/"furnished". no if you saw the listing's full equipment
+  list (設備) and it has no furniture/appliance-included item. Blank only if you never saw the list.
 - nearest_station: e.g. "Meguro 7 min walk" (as listed).
 - notes_en: one short factual sentence (e.g. "South-facing, 2F, washing machine space indoors").
 - notes_id: the same sentence in Bahasa Indonesia.

@@ -115,6 +115,37 @@ def nearest(lat, lng, pois, cats):
     return {"id": p["id"], "name": p["name"], "m": round(d * geo.DETOUR), "walk": geo.walk_min(d)}
 
 
+# When one room is on several sites, keep the listing from the earliest source here
+# (operators and English-language agencies first); others become an "also listed on" note.
+SOURCE_PRIORITY = ["Oakhouse", "Leopalace21", "Modern Living Japan", "UR Chintai", "Best-Estate",
+                   "Tokyo Room Finder", "Plaza Homes", "Ken Corporation", "LIFULL HOME'S", "SUUMO", "at home"]
+
+
+def dedupe_across_sources(out):
+    """Collapse the same room (same 丁目, rent, size, floor) listed by different sources."""
+    groups = {}
+    for x in out:
+        chome = re.sub(r"丁目.*$", "丁目", unicodedata.normalize("NFKC", x["address_ja"]))
+        key = (chome, x["rent"], round(x["size"] or 0), x["floor"])
+        groups.setdefault(key, []).append(x)
+    rank = lambda s: SOURCE_PRIORITY.index(s) if s in SOURCE_PRIORITY else len(SOURCE_PRIORITY)
+    keep = []
+    for g in groups.values():
+        best = min(rank(x["source"]) for x in g)
+        winners = [x for x in g if rank(x["source"]) == best]
+        others = sorted({x["source"] for x in g if rank(x["source"]) != best}, key=rank)
+        for x in winners:
+            if others:
+                x["notes_en"] = f"{x['notes_en']} Also listed on {', '.join(others)}.".strip()
+                x["notes_id"] = f"{x['notes_id']} Juga diiklankan di {', '.join(others)}.".strip()
+                x["also_on"] = others
+        keep += winners
+        for x in g:
+            if x not in winners:
+                print(f"  duplicate of {winners[0]['id']}: dropped {x['id']} ({x['source']})", file=sys.stderr)
+    return keep
+
+
 def main():
     anchors = geo.load_anchors()
     pois = json.loads((geo.SITE_DATA / "pois.json").read_text(encoding="utf-8"))
@@ -183,6 +214,7 @@ def main():
             "near_konbini": nearest(lat, lng, pois, {"convenience"}),
             "near_halal": nearest(lat, lng, pois, {"halal_food", "halal_grocery"}),
         })
+    out = dedupe_across_sources(out)
     # Ward-only addresses: borrow the area of the nearest located listing within 600 m.
     for x in out:
         if not x["area"]:
